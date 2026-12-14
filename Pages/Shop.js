@@ -14,8 +14,13 @@ export class Shop
     }
 
     async navigateToShop(){
-        await this.shopp.click();
-        await this.page.waitForURL(/\/products/, { timeout: 60000 });
+        const preloader = this.page.locator("#preloader-active");
+        await preloader.waitFor({ state: "hidden", timeout: 60000 });
+        if (!/\/products(?:[/?#]|$)/.test(this.page.url())) {
+            await this.shopp.click();
+            await this.page.waitForURL(/\/products(?:[/?#]|$)/, { timeout: 60000 });
+        }
+        await preloader.waitFor({ state: "hidden", timeout: 60000 });
     };
     async additem(){
         await this.navigateToShop();

@@ -23,5 +23,6 @@ export class Login{
         await this.youremail.fill(youremail);
         await this.password.fill(password);
         await this.loginButton.click();
+        await this.page.waitForURL(/\/customer\/overview(?:[/?#]|$)/, { timeout: 60000 });
     };
 };
