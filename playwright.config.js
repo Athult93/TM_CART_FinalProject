@@ -5,7 +5,7 @@ export default defineConfig({
   testDir: './tests',
   reporter: 'html',
 use: {
-  headless: false,
+  headless: !!process.env.CI,
    browserName:'chromium',
  // trace: 'on-first-retry',
   },
