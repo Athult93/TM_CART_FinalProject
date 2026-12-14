@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import {POManager} from '../pages/POManager';
+import {POManager} from '../Pages/POManager';
 
 test("fullautomation with POManager",async({page}) =>{
     test.setTimeout(120000);
