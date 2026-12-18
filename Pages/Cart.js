@@ -23,6 +23,8 @@ export class Cart
       await this.page.locator("h2.title-detail")
         .filter({ hasText: "Fashions" })
         .waitFor({ state: "visible", timeout: 60000 });
+      await this.page.locator(".button-add-to-cart").click();
+      await this.page.waitForURL(/\/products\/fashions/, { timeout: 60000 });
     };
     async cartpage1(){
       await this.carts.click();

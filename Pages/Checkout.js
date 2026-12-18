@@ -18,8 +18,6 @@ export class Checkout
        
     }
     async checkoutpage(fullname,email,phone,state,city,address,zipcode){
-
-        await this.addressSelect.selectOption({ label: "Add new address..." });
         await this.fullname.waitFor({ state: "visible", timeout: 60000 });
         await this.fullname.fill(fullname);
         await this.email.fill(email);

@@ -4,8 +4,22 @@ import {POManager} from '../Pages/POManager';
 test("fullautomation with POManager",async({page}) =>{
     test.setTimeout(120000);
     const manager = new POManager(page);
+    const uniqueId = Date.now();
+    const email = `login${uniqueId}@gmail.com`;
+    const password = "Login@007";
+
+    await manager.RegisterPOM().gotoRegisterPage();
+    await manager.RegisterPOM().RegisterToPage(
+        `Login User ${uniqueId}`,
+        email,
+        password,
+        password
+    );
+    await expect(page).not.toHaveURL(/\/register(?:[/?#]|$)/, { timeout: 60000 });
+
+    await page.context().clearCookies();
     await manager.loginPOM().gotoLoginPage();
-    await manager.loginPOM().loginToPage("sibilathomas13@gmail.com","sibila@12345");
+    await manager.loginPOM().loginToPage(email, password);
     await manager.shopPOM().navigateToShop();
     await expect(page).toHaveURL(/\/products/);
     await manager.shopPOM().additem();
@@ -13,6 +27,6 @@ test("fullautomation with POManager",async({page}) =>{
     await expect(page.locator(".remove-cart-button")).toHaveCount(0);
     await manager.WishlistPOM().addToWishlist();
     await manager.cartPOM().cartpage1();
-    await manager.checkoutPOM().checkoutpage("sibilathomas","sibilathomas@gmail.com","6238942022","Kerala","Thiruvananthapuram","123 Main Street","12345");
+    await manager.checkoutPOM().checkoutpage("AthulT","athult@gmail.com","90909090","Kerala","Thiruvananthapuram","123 Main Street","12345");
 
 });
