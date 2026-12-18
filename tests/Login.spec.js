@@ -10,7 +10,7 @@ test("fullautomation with POManager",async({page}) =>{
 
     await manager.RegisterPOM().gotoRegisterPage();
     await manager.RegisterPOM().RegisterToPage(
-        `Login User ${uniqueId}`,
+        `Login${uniqueId}`,
         email,
         password,
         password
