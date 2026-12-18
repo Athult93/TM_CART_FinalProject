@@ -7,10 +7,10 @@ test("fullautomation with POManager",async({page}) =>{
     const uniqueId = Date.now();
     await manager.RegisterPOM().gotoRegisterPage();
     await manager.RegisterPOM().RegisterToPage(
-        `sibilathomas${uniqueId}`,
-        `sibilathomas${uniqueId}@gmail.com`,
-        "sibila@123456",
-        "sibila@123456"
+        `athult${uniqueId}`,
+        `athult${uniqueId}@gmail.com`,
+        "athul@007",
+        "athul@007"
     );
     await expect(page).not.toHaveURL(/\/register$/, { timeout: 60000 });
 });
